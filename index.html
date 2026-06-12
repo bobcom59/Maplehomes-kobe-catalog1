@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111111">
+<title>カタログ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#111;font-family:'Noto Sans JP',sans-serif}
+@keyframes kb-zoom-in{0%{transform:scale(1)}100%{transform:scale(1.08) translate(-1%,-.5%)}}
+@keyframes kb-zoom-out{0%{transform:scale(1.08) translate(-1%,-.5%)}100%{transform:scale(1)}}
+@keyframes kb-pan-right{0%{transform:scale(1.06) translate(-2%,0)}100%{transform:scale(1.06) translate(1%,-.5%)}}
+@keyframes kb-pan-left{0%{transform:scale(1.06) translate(2%,0)}100%{transform:scale(1.06) translate(-2%,.5%)}}
+@keyframes kb-pan-up{0%{transform:scale(1.07) translate(0,2%)}100%{transform:scale(1.07) translate(0,-1.5%)}}
+@keyframes kb-pan-down{0%{transform:scale(1.07) translate(0,-1.5%)}100%{transform:scale(1.07) translate(0,2%)}}
+@keyframes kb-diagonal{0%{transform:scale(1.04) translate(-1%,1%)}100%{transform:scale(1.1) translate(1%,-1%)}}
+@keyframes kb-drift{0%{transform:scale(1.05) translate(1%,.5%)}50%{transform:scale(1.08) translate(-.5%,-.5%)}100%{transform:scale(1.05) translate(-1%,1%)}}
+@keyframes kb-g1{0%{transform:scale(1)}100%{transform:scale(1.06) translate(-1%,.5%)}}
+@keyframes kb-g2{0%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes kb-g3{0%{transform:scale(1)}100%{transform:scale(1.05) translate(.5%,-1%)}}
+@keyframes kb-g4{0%{transform:scale(1.05)}100%{transform:scale(1)}}
+.kb{will-change:transform;animation-fill-mode:both;animation-timing-function:ease-in-out}
+.kb-0{animation:kb-zoom-in 10s ease-in-out both}
+.kb-1{animation:kb-pan-right 12s ease-in-out both}
+.kb-2{animation:kb-zoom-out 10s ease-in-out both}
+.kb-3{animation:kb-pan-left 12s ease-in-out both}
+.kb-4{animation:kb-pan-up 11s ease-in-out both}
+.kb-5{animation:kb-diagonal 12s ease-in-out both}
+.kb-6{animation:kb-pan-down 11s ease-in-out both}
+.kb-7{animation:kb-drift 16s ease-in-out both}
+@keyframes textUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes textFade{from{opacity:0}to{opacity:1}}
+@keyframes fadeSlideIn{from{transform:translateX(60%);opacity:.2}to{transform:none;opacity:1}}
+@keyframes fadeSlideInR{from{transform:translateX(-60%);opacity:.2}to{transform:none;opacity:1}}
+.flip-next{animation:fadeSlideIn .42s ease forwards}
+.flip-prev{animation:fadeSlideInR .42s ease forwards}
+.nav-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(0,0,0,.4);backdrop-filter:blur(6px);color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .25s;font-size:16px}
+.nav-btn:hover{background:rgba(201,169,110,.45);border-color:#c9a96e}
+.nav-btn:disabled{opacity:.15;pointer-events:none}
+.thumb-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);
+  padding:14px 16px;display:flex;gap:12px;justify-content:center;overflow-x:auto;
+  transform:translateY(100%);transition:transform .3s;z-index:20}
+.thumb-bar.open{transform:none}
+.thumb-i{flex:0 0 auto;cursor:pointer;text-align:center;opacity:.4;transition:opacity .25s}
+.thumb-i.act,.thumb-i:hover{opacity:1}
+.thumb-dot{width:7px;height:7px;border-radius:50%;margin:0 auto 5px;background:rgba(255,255,255,.25);transition:background .25s}
+.thumb-i.act .thumb-dot{background:#c9a96e}
+#loader{position:fixed;inset:0;background:#111;z-index:9999;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;color:#fff;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader h1{font-family:Cormorant Garamond,serif;font-size:36px;font-weight:300;letter-spacing:10px;
+  color:#c9a96e;margin-bottom:24px}
+#loader p{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:3px;margin-bottom:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loader .spinner{width:28px;height:28px;border:2px solid rgba(201,169,110,.15);
+  border-top-color:#c9a96e;border-radius:50%;animation:spin .8s linear infinite}
+@media(max-width:768px){
+  .page-project{flex-direction:column!important;height:auto!important;min-height:100%!important}
+  .page-project .proj-img{flex:none!important;width:100%!important;height:40vh!important;min-height:40vh!important}
+  .page-project .proj-text{flex:1!important;padding:20px!important;overflow-y:auto!important;max-height:60vh!important}
+  .page-project .proj-text h2{font-size:24px!important}
+  .page-project .proj-text .sub-grid{grid-template-columns:1fr 1fr 1fr!important}
+  .page-intro{flex-direction:column!important}
+  .page-intro .intro-text{flex:none!important;max-width:100%!important;padding:20px!important;order:2!important}
+  .page-intro .intro-img{flex:none!important;height:40vh!important;order:1!important}
+  .page-gallery .gal-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important;grid-template-areas:none!important}
+  .page-gallery .gal-grid>div{grid-area:auto!important}
+  .page-closing .close-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important;grid-template-areas:none!important;max-height:none!important}
+  .page-closing .close-grid>div{grid-area:auto!important}
+  .nav-btn{width:34px;height:34px;font-size:14px}
+}
+img{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-user-drag:none;pointer-events:none}
+body{-webkit-user-select:none;-moz-user-select:none;user-select:none}
+p,span,h1,h2,a{-webkit-user-select:text;-moz-user-select:text;user-select:text}
+</style></head><body>
+<div id="loader"><h1>MAISON</h1><p>LOADING</p><div class="spinner"></div></div>
+<div id="app"></div>
+<script>
+document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG"){e.preventDefault()}});
+document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG"){e.preventDefault()}});
+var PAGES=[{"id":"cover","type":"cover","title":"MAISON\nCOLLECTION","subtitle":"MAPLEHOMES KOBE","tagline":"一手間を惜しまず美意識がカタチになる","bg":"./images/img_000.jpg","kb":2,"imgPos":"bottom center"},{"id":"intro","type":"intro","title":"CONCEPT","heading":"好きな国の空気を\n纏う家","body":"パリのカフェで感じた空気、\nブルックリンの倉庫で見つけた格好よさ、\n北欧のコテージに流れていた穏やかな時間——。\n旅先で心に残った「あの感覚」を、住まいに閉じ込める。\nフレンチもモダンも北欧もホテルライクも、\n自然素材と輸入建材の力で、本物の空気ごと再現します。\nつくるのは、あなたの世界です。","accent":"兵庫・大阪・和歌山 ・滋賀・京都","bg":"./images/img_001.jpg","kb":1,"imgPos":"center center"},{"id":"p1","type":"project","label":"PROJECT 01","title":" Costa","subtitle":"街に隠れた、海風のヴィラ","location":"神戸市垂水区","area":"延床面積 70.20㎡","desc":"「帰る」のではなく「チェックインする」感覚。プール、パーゴラ、そしてブリックに囲まれたバスルーム。西海岸のヴィラを神戸の丘に再現した、暮らすためのリゾートです。","features":["リゾート","POOL","ホテルライク","隠れ家","アメリカ好きな人"],"img":"./images/img_002.jpg","kb":5,"imgPos":"center center","subImages":[{"src":"./images/img_003.jpg","caption":""},{"src":"./images/img_004.jpg","caption":""},{"src":"./images/img_005.jpg","caption":""},{"src":"./images/img_006.jpg","caption":""},{"src":"./images/img_007.jpg","caption":""},{"src":"./images/img_008.jpg","caption":""}]},{"id":"p2","type":"project","label":"PROJECT 02","title":"Windsor","subtitle":"煉瓦と漆黒が薫る英国邸宅","location":"兵庫県加東市","area":"延床面積 108.16㎡","desc":"ロンドンの高級住宅街を思わせるジョージアン様式の煉瓦造り。シンメトリーの端正なファサードを抜けると、チェッカータイルの床とダークネイビーのキャビネットが迎える英国クラシックの世界。光と影、白と黒——コントラストの美学が、日々の暮らしに格式を宿します。","features":["レンガの家","チェッカーフロア","クラウンモールディング","ジョージアン","イギリス好きな人"],"img":"./images/img_009.jpg","kb":3,"imgPos":"center center","subImages":[{"src":"./images/img_010.jpg","caption":"","orient":"portrait"},{"src":"./images/img_011.jpg","caption":"","orient":"portrait"},{"src":"./images/img_012.jpg","caption":"","orient":"portrait"},{"src":"./images/img_013.jpg","caption":"","orient":"portrait"},{"src":"./images/img_014.jpg","caption":"","orient":"portrait"},{"src":"./images/img_015.jpg","caption":"","orient":"portrait"}]},{"type":"project","label":"PROJECT 03","title":"Palazzo","subtitle":"白亜のアーチが迎える、優美なレジデンス","location":"兵庫県神戸市","area":"延床面積","desc":"連なるアーチとスタッコの外壁が描く、イタリアンパラッツォの佇まい。この邸で最も贅沢な時間は、テラスから続く庭で過ごすひととき。アイアンワークのテーブルを囲む食事、季節の花々を眺める朝の時間。室内と庭がひとつながりになった、暮らしを外に開くホテルライクな住まいです。","features":["アーチ窓","スタッコ外壁","テラスガーデン ","アイアンワーク","イタリア好きな人"],"img":"./images/img_001.jpg","kb":0,"imgPos":"center center","subImages":[{"src":"./images/img_016.jpg","caption":"","orient":"portrait"},{"src":"./images/img_017.jpg","caption":"","orient":"portrait"},{"src":"./images/img_018.jpg","caption":"","orient":"portrait"},{"src":"./images/img_019.jpg","caption":"","orient":"portrait"},{"src":"./images/img_020.jpg","caption":"","orient":"portrait"},{"src":"./images/img_021.jpg","caption":"","orient":"portrait"}],"id":"p_1780565157461"},{"type":"project","label":"RENOVATION PROJECT 05  ","title":"Atelier","subtitle":"古い骨格に宿す、新しい暮らし","location":"兵庫県　姫路市","area":"延床面積","desc":"残したのは、骨格。変えたのは、すべて。NYのロフトアパートメントを思わせるスチールトラスをあえて主役に据え、バーンドアとアーチが空間にリズムを刻む。子ども部屋にはウィリアムモリスの壁紙。家族一人ひとりの「好き」が共存する、リノベーションだからこそ叶う住まいです。","features":["スチールトラス","バーンドア","ウィリアムモリス","2F リノベーション","2世帯住宅"],"img":"./images/img_022.jpg","kb":0,"imgPos":"center center","subImages":[{"src":"./images/img_023.jpg","caption":"","orient":"portrait"},{"src":"./images/img_024.jpg","caption":"","orient":"portrait"},{"src":"./images/img_025.jpg","caption":"","orient":"portrait"},{"src":"./images/img_026.jpg","caption":"","orient":"portrait"},{"src":"./images/img_027.jpg","caption":"","orient":"portrait"},{"src":"./images/img_028.jpg","caption":"","orient":"portrait"}],"id":"p_1780566212107"},{"type":"project","label":"RENOVATION PROJECT 05  ","title":"Suite","subtitle":"帰るたびに、チェックインする家","location":"滋賀県草津市","area":"延床面積","desc":"扉を開けた瞬間から、ホテルの空気が始まる。モールディングが連なる廊下を抜け、吹き抜けのリビングへ。大理石のキッチン、間接照明が灯る寝室——すべてがゲストではなく「住む人」のためにしつらえた、マンションリノベーションの最高峰です。","features":["マンションリノベ","ホテルライク","吹き抜け","天窓"],"img":"./images/img_029.jpg","kb":0,"imgPos":"center center","subImages":[{"src":"./images/img_030.jpg","caption":"","orient":"portrait"},{"src":"./images/img_031.jpg","caption":"","orient":"portrait"},{"src":"./images/img_032.jpg","caption":"","orient":"portrait"},{"src":"./images/img_033.jpg","caption":"","orient":"portrait"},{"src":"./images/img_034.jpg","caption":"","orient":"portrait"},{"src":"./images/img_035.jpg","caption":"","orient":"portrait"}],"id":"p_1780569560775"},{"id":"gallery","type":"gallery","title":"EXTERIOR ","subtitle":"GALLERY","images":[{"src":"./images/img_036.jpg","caption":"","orient":"portrait"},{"src":"./images/img_037.jpg","caption":"","orient":"landscape"},{"src":"./images/img_038.jpg","caption":"","orient":"landscape"},{"src":"./images/img_039.jpg","caption":"","orient":"landscape"},{"src":"./images/img_040.jpg","caption":"","orient":"landscape"}]},{"type":"gallery","title":"INTERIOR ","subtitle":"GALLERY","images":[{"src":"./images/img_041.jpg","caption":"","orient":"landscape"},{"src":"./images/img_042.jpg","caption":"","orient":"landscape"},{"src":"./images/img_043.jpg","caption":"","orient":"landscape"},{"src":"./images/img_044.jpg","caption":"","orient":"landscape"},{"src":"./images/img_045.jpg","caption":"","orient":"landscape"}],"id":"p_1780644991111"},{"id":"closing","type":"closing","title":"お問い合わせ","heading":"CONTACT US","body":"カタログの詳細や、個別のご相談を承っております。\nお気軽にお問い合わせください。","phone":"078-682-9902","email":"bob.com59@gmail.com","website":"https://www.instagram.com/maplehomes_kobe/","bg":"./images/img_046.jpg","kb":7,"imgPos":"center center","images":[]}];
+var KB_DURS=["10s","12s","10s","12s","11s","12s","11s","16s"];
+var TL={cover:"表紙",intro:"コンセプト",project:"施工事例",gallery:"ギャラリー",closing:"お問い合わせ"};
+function thumbName(p){return p.type==="project"?(p.title||"施工事例"):(TL[p.type]||"ページ")}
+
+var cur=0,total=PAGES.length,flipping=false,flipDir="next",showThumbs=false;
+var root=document.getElementById("app");
+root.style.cssText="width:100%;height:100vh;position:relative;overflow:hidden";
+
+function goTo(idx){
+  if(flipping||idx===cur||idx<0||idx>=total)return;
+  flipDir=idx>cur?"next":"prev";flipping=true;
+  setTimeout(function(){cur=idx;flipping=false;render()},420);
+  render();
+}
+
+function galleryGrid(imgs){
+  var n=imgs.length;
+  if(n===1)return{cols:"1fr",rows:"1fr",areas:["'a'"],spans:{0:{ga:"a"}}};
+  if(n===2){
+    var h=imgs.some(function(x){return x.orient==="portrait"});
+    return{cols:"1fr 1fr",rows:"1fr",areas:["'a b'"],spans:{}};
+  }
+  if(n===3)return{cols:"2fr 1fr",rows:"1fr 1fr",areas:["'a b'","'a c'"],spans:{0:{ga:"a"}}};
+  if(n===4)return{cols:"1fr 1fr",rows:"1fr 1fr",areas:["'a b'","'c d'"],spans:{}};
+  if(n===5)return{cols:"2fr 1fr 1fr",rows:"1fr 1fr",areas:["'a b c'","'a d e'"],spans:{0:{ga:"a"}}};
+  if(n===6)return{cols:"3fr 2fr 2fr",rows:"1fr 1fr",areas:["'a b c'","'d d e'"],spans:{0:{ga:"a"},3:{ga:"d"}}};
+  if(n===7)return{cols:"2fr 1fr 1fr 2fr",rows:"1fr 1fr",areas:["'a a b c'","'d e f f'"],spans:{0:{ga:"a"},5:{ga:"f"}}};
+  return{cols:"1fr 1fr 1fr 1fr",rows:"1fr 1fr",areas:["'a b c d'","'e f g h'"],spans:{}};
+}
+
+function renderPage(page,isActive){
+  var s="",kb=page.kb||0,ip=page.imgPos||"center center";
+  var kbCls="kb kb-"+kb;
+  var gAnims=["kb-g1","kb-g2","kb-g3","kb-g4"];
+  var gDurs=["14s","16s","13s","15s"];
+  var anim=isActive?' style="animation:textUp .8s ease both;animation-delay:':"";
+
+  if(page.type==="cover"){
+    s='<div style="position:relative;width:100%;height:100%;overflow:hidden">';
+    if(page.bg)s+='<div style="position:absolute;inset:0;overflow:hidden"><img loading="lazy" src="'+page.bg+'" class="'+kbCls+'" style="width:100%;height:100%;object-fit:cover;object-position:'+ip+'"></div>';
+    s+='<div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,26,26,.7),rgba(26,26,26,.3));z-index:1"></div>';
+    s+='<div style="position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center">';
+    s+='<div style="width:48px;height:1px;background:#c9a96e;margin-bottom:20px"></div>';
+    s+='<p style="font-family:Cormorant Garamond,serif;font-size:11px;letter-spacing:6px;color:#c9a96e;margin-bottom:24px;text-transform:uppercase;'+(isActive?"animation:textFade .7s ease both;animation-delay:.2s":"opacity:0")+'">Architecture & Design</p>';
+    s+='<h1 style="font-family:Cormorant Garamond,serif;font-size:48px;font-weight:300;line-height:1.15;letter-spacing:8px;white-space:pre-line;margin-bottom:18px;'+(isActive?"animation:textUp .8s ease both;animation-delay:.5s":"opacity:0")+'">'+page.title+'</h1>';
+    s+='<div style="width:50px;height:1px;background:#c9a96e;margin:0 auto 18px"></div>';
+    s+='<p style="font-family:Cormorant Garamond,serif;font-size:13px;letter-spacing:4px;color:rgba(255,255,255,.65);margin-bottom:28px;'+(isActive?"animation:textFade .7s ease both;animation-delay:.7s":"opacity:0")+'">'+page.subtitle+'</p>';
+    s+='<p style="font-family:Noto Serif JP,serif;font-size:14px;letter-spacing:3px;color:rgba(255,255,255,.85);font-weight:300;'+(isActive?"animation:textFade .7s ease both;animation-delay:.9s":"opacity:0")+'">'+page.tagline+'</p>';
+    s+='</div></div>';
+
+  }else if(page.type==="intro"){
+    s='<div class="page-intro" style="position:relative;width:100%;height:100%;display:flex;overflow:hidden;background:#1a1a1a">';
+    s+='<div class="intro-text" style="flex:0 0 46%;padding:0 44px;display:flex;align-items:center;z-index:2"><div>';
+    s+='<p style="font-family:Cormorant Garamond,serif;font-size:11px;letter-spacing:6px;color:#c9a96e;margin-bottom:18px;'+(isActive?"animation:textFade .7s ease both;animation-delay:.2s":"opacity:0")+'">'+page.title+'</p>';
+    s+='<h2 style="font-family:Noto Serif JP,serif;font-size:24px;font-weight:400;line-height:1.8;white-space:pre-line;margin-bottom:24px;letter-spacing:2px;color:#fff;'+(isActive?"animation:textUp .8s ease both;animation-delay:.4s":"opacity:0")+'">'+page.heading+'</h2>';
+    s+='<div style="width:36px;height:1px;background:#c9a96e;margin-bottom:20px"></div>';
+    s+='<p style="font-size:12px;line-height:2.2;color:rgba(255,255,255,.65);white-space:pre-line;font-weight:300;'+(isActive?"animation:textFade .7s ease both;animation-delay:.6s":"opacity:0")+'">'+page.body+'</p>';
+    if(page.accent)s+='<p style="font-family:Cormorant Garamond,serif;font-size:11px;color:#c9a96e;margin-top:28px;letter-spacing:2px;'+(isActive?"animation:textFade .7s ease both;animation-delay:.8s":"opacity:0")+'">'+page.accent+'</p>';
+    s+='</div></div>';
+    s+='<div class="intro-img" style="flex:1;position:relative;overflow:hidden">';
+    if(page.bg)s+='<img loading="lazy" src="'+page.bg+'" class="'+kbCls+'" style="width:100%;height:100%;object-fit:cover;object-position:'+ip+'">';
+    s+='</div></div>';
+
+  }else if(page.type==="project"){
+    var pSubs=page.subImages||[];
+    var pns=pSubs.length;
+    var pSubCols=pns<=1?"1fr":pns<=3?Array(pns).fill("1fr").join(" "):pns===4?"1fr 1fr":pns===5?"1fr 1fr 1fr":"1fr 1fr 1fr";
+    s='<div class="page-project" style="width:100%;height:100%;background:#f5f0eb;display:flex;overflow:hidden">';
+    s+='<div class="proj-img" style="flex:0 0 50%;position:relative;overflow:hidden">';
+    if(page.img)s+='<img loading="lazy" src="'+page.img+'" class="'+kbCls+'" style="width:100%;height:100%;object-fit:cover;object-position:'+ip+'">';
+    s+='<div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.5));padding:36px 24px 20px;color:#fff;z-index:2"><span style="font-family:Cormorant Garamond,serif;font-size:10px;letter-spacing:4px;color:#c9a96e">'+page.label+'</span></div></div>';
+    s+='<div class="proj-text" style="flex:1;padding:28px;display:flex;flex-direction:column;justify-content:center;color:#2a2a2a;overflow:hidden">';
+    s+='<p style="font-family:Cormorant Garamond,serif;font-size:10px;letter-spacing:5px;color:#c9a96e;margin-bottom:8px">'+page.label+'</p>';
+    s+='<h2 style="font-family:Cormorant Garamond,serif;font-size:32px;font-weight:300;letter-spacing:4px;margin-bottom:4px">'+page.title+'</h2>';
+    s+='<p style="font-family:Noto Serif JP,serif;font-size:12px;color:#555;margin-bottom:12px;letter-spacing:2px">'+page.subtitle+'</p>';
+    s+='<div style="display:flex;gap:14px;margin-bottom:12px"><span style="font-size:10px;color:#888">📍 '+page.location+'</span><span style="font-size:10px;color:#888">📐 '+page.area+'</span></div>';
+    s+='<div style="width:28px;height:1px;background:#c9a96e;margin-bottom:10px"></div>';
+    s+='<p style="font-size:11px;line-height:2;color:#555;font-weight:300;margin-bottom:12px">'+page.desc+'</p>';
+    s+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">';
+    (page.features||[]).forEach(function(f){s+='<span style="font-size:9.5px;padding:3px 10px;border:1px solid #d4c5b0;color:#777;border-radius:2px">'+f+'</span>'});
+    s+='</div>';
+    if(pns>0){
+      var validSubs=pSubs.filter(function(s){return s.src&&s.src.length>10});
+      var vpns=validSubs.length;
+      var vpSubCols=vpns<=1?"1fr":vpns<=3?Array(vpns).fill("1fr").join(" "):vpns===4?"1fr 1fr":vpns===5?"1fr 1fr 1fr":"1fr 1fr 1fr";
+      if(vpns>0){
+      s+='<div class="sub-grid" style="display:grid;grid-template-columns:'+vpSubCols+';gap:6px">';
+      validSubs.forEach(function(sub){
+        var ar=sub.orient==="portrait"?"3/4":"4/3";
+        s+='<div style="position:relative;overflow:hidden;border-radius:4px;border:1px solid rgba(0,0,0,.06)">';
+        if(sub.src)s+='<img loading="lazy" src="'+sub.src+'" style="width:100%;aspect-ratio:'+ar+';object-fit:cover;display:block">';
+        if(sub.caption)s+='<div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.45));padding:10px 6px 3px"><span style="font-size:8px;color:rgba(255,255,255,.85)">'+sub.caption+'</span></div>';
+        s+='</div>';
+      });
+      s+='</div>';
+      }
+    }
+    s+='</div></div>';
+
+  }else if(page.type==="gallery"){
+    var imgs=page.images||[];
+    var n=imgs.length;
+    var g=galleryGrid(imgs);
+    var letters="abcdefgh";
+    s='<div class="page-gallery" style="width:100%;height:100%;background:#1a1a1a;display:flex;flex-direction:column;justify-content:center;padding:28px;color:#fff">';
+    s+='<div style="text-align:center;margin-bottom:20px">';
+    s+='<p style="font-family:Cormorant Garamond,serif;font-size:10px;letter-spacing:5px;color:#c9a96e;margin-bottom:8px">'+page.title+'</p>';
+    s+='<h2 style="font-family:Noto Serif JP,serif;font-size:18px;font-weight:400;letter-spacing:3px">'+page.subtitle+'</h2></div>';
+    s+='<div class="gal-grid" style="display:grid;grid-template-columns:'+g.cols+';grid-template-rows:'+g.rows+';grid-template-areas:'+g.areas.join(" ")+';gap:8px;flex:1;min-height:0">';
+    imgs.forEach(function(img,i){
+      var area=g.spans[i]?g.spans[i].ga:letters[i];
+      var ga="kb-g"+(i%4+1);
+      s+='<div style="grid-area:'+area+';position:relative;overflow:hidden;border-radius:4px">';
+      s+='<img loading="lazy" src="'+img.src+'" style="width:100%;height:100%;object-fit:cover;display:block;animation:'+ga+' '+(13+i%4)+'s ease-in-out infinite alternate">';
+      s+='<div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.6));padding:16px 10px 8px;z-index:2"><span style="font-size:10px;color:rgba(255,255,255,.8);letter-spacing:1px">'+img.caption+'</span></div></div>';
+    });
+    s+='</div></div>';
+
+  }else if(page.type==="closing"){
+    var cImgs=page.images||[];
+    var cn=cImgs.length;
+    var cg=cn>0?galleryGrid(cImgs.slice(0,6)):null;
+    var cLetters="abcdefgh";
+    s='<div style="position:relative;width:100%;height:100%;overflow:hidden">';
+    if(page.bg)s+='<div style="position:absolute;inset:0;overflow:hidden"><img loading="lazy" src="'+page.bg+'" class="'+kbCls+'" style="width:100%;height:100%;object-fit:cover;object-position:'+ip+'"></div>';
+    s+='<div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,26,26,.85),rgba(26,26,26,.6));z-index:1"></div>';
+    s+='<div style="position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:28px 32px;overflow:hidden">';
+    s+='<p style="font-family:Cormorant Garamond,serif;font-size:11px;letter-spacing:5px;color:#c9a96e;margin-bottom:10px">'+page.title+'</p>';
+    s+='<h2 style="font-family:Cormorant Garamond,serif;font-size:32px;font-weight:300;letter-spacing:8px;margin-bottom:16px">'+page.heading+'</h2>';
+    s+='<div style="width:40px;height:1px;background:#c9a96e;margin-bottom:14px"></div>';
+    s+='<p style="font-size:12px;line-height:2;color:rgba(255,255,255,.6);white-space:pre-line;font-weight:300;margin-bottom:20px">'+page.body+'</p>';
+    if(cn>0){
+      s+='<div class="close-grid" style="display:grid;grid-template-columns:'+cg.cols+';grid-template-rows:'+cg.rows+';grid-template-areas:'+cg.areas.join(" ")+';gap:6px;width:100%;max-width:600px;max-height:35vh;margin-bottom:20px">';
+      cImgs.slice(0,6).forEach(function(img,i){
+        var area=cg.spans[i]?cg.spans[i].ga:cLetters[i];
+        s+='<div style="grid-area:'+area+';position:relative;overflow:hidden;border-radius:4px;border:1px solid rgba(255,255,255,.1)">';
+        s+='<img loading="lazy" src="'+img.src+'" style="width:100%;height:100%;object-fit:cover;display:block">';
+        if(img.caption)s+='<div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.5));padding:12px 8px 4px;z-index:2"><span style="font-size:9px;color:rgba(255,255,255,.7);letter-spacing:1px">'+img.caption+'</span></div>';
+        s+='</div>';
+      });
+      s+='</div>';
+    }
+    s+='<div style="display:flex;flex-direction:column;gap:10px;align-items:center">';
+    if(page.phone)s+='<a href="tel:'+page.phone.replace(/[^\d+]/g,"")+'" style="text-decoration:none;font-family:Cormorant Garamond,serif;font-size:20px;letter-spacing:4px;color:#c9a96e">📞 '+page.phone+'</a>';
+    if(page.email)s+='<a href="mailto:'+page.email+'" style="text-decoration:none;font-family:Cormorant Garamond,serif;font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.7)">✉️ '+page.email+'</a>';
+    if(page.website)s+='<a href="'+(page.website.indexOf("http")===0?page.website:"https://"+page.website)+'" target="_blank" rel="noopener" style="text-decoration:none;font-family:Cormorant Garamond,serif;font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.7)">🌐 '+page.website+'</a>';
+    s+='</div></div></div>';
+  }
+  return s;
+}
+
+function render(){
+  var p=PAGES[cur];
+  var html='';
+  html+='<div style="position:absolute;top:0;left:0;height:2px;z-index:15;background:linear-gradient(90deg,#c9a96e,#d4a853);width:'+((cur+1)/total*100)+'%;transition:width .4s"></div>';
+  html+='<div class="'+(flipping?"":(flipDir==="next"?"flip-next":"flip-prev"))+'" style="width:100%;height:100%;position:absolute;inset:0">'+renderPage(p,!flipping)+'</div>';
+  html+='<div style="position:absolute;top:50%;left:14px;transform:translateY(-50%);z-index:10"><button class="nav-btn" onclick="goTo(cur-1)" '+(cur===0?"disabled":"")+'>‹</button></div>';
+  html+='<div style="position:absolute;top:50%;right:14px;transform:translateY(-50%);z-index:10"><button class="nav-btn" onclick="goTo(cur+1)" '+(cur===total-1?"disabled":"")+'>›</button></div>';
+  html+='<div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:15">';
+  html+='<span style="font-family:Cormorant Garamond,serif;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:2px">'+String(cur+1).padStart(2,"0")+" / "+String(total).padStart(2,"0")+'</span>';
+  html+='<button onclick="showThumbs=!showThumbs;render()" style="background:'+(showThumbs?"rgba(201,169,110,.25)":"rgba(255,255,255,.08)")+';border:1px solid rgba(255,255,255,.2);border-radius:4px;color:#fff;padding:5px 12px;cursor:pointer;font-size:10px;letter-spacing:2px">'+(showThumbs?"✕ 閉じる":"☰ 目次")+'</button></div>';
+  html+='<div class="thumb-bar '+(showThumbs?"open":"")+'">';
+  PAGES.forEach(function(_,i){html+='<div class="thumb-i '+(i===cur?"act":"")+'" onclick="showThumbs=false;goTo('+i+')"><div class="thumb-dot"></div><span style="font-size:9px;color:#fff;letter-spacing:1px;white-space:nowrap">'+thumbName(PAGES[i])+'</span></div>'});
+  html+='</div>';
+  html+='<div style="position:absolute;top:14px;left:18px;z-index:10;font-family:Cormorant Garamond,serif;font-size:13px;letter-spacing:3px;color:rgba(255,255,255,.4);font-weight:300">MAISON</div>';
+  root.innerHTML=html;
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"||e.key==="ArrowDown")goTo(cur+1);
+  if(e.key==="ArrowLeft"||e.key==="ArrowUp")goTo(cur-1);
+});
+var touchX=null;
+root.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX});
+root.addEventListener("touchend",function(e){if(touchX===null)return;var d=touchX-e.changedTouches[0].clientX;if(Math.abs(d)>50)d>0?goTo(cur+1):goTo(cur-1);touchX=null});
+root.addEventListener("wheel",function(e){if(!flipping&&Math.abs(e.deltaY)>30){e.deltaY>0?goTo(cur+1):goTo(cur-1)}});
+render();
+setTimeout(function(){document.getElementById("loader").classList.add("hide")},300);
+</script></body></html>
